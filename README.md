@@ -461,8 +461,9 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
 **MD Naimur Rashid**
 
 📞 +880 1860 594639
+🌐 [naimurrashid.dev](https://naimurrashid.dev/) | 📝 [Blog](https://blog.naimurrashid.dev/) | 💡 [TIL](https://til.naimurrashid.dev/)
 
-[![GitHub](https://img.shields.io/badge/GitHub-naimurrashid-181717?style=for-the-badge&logo=github)](#)
+[![GitHub](https://img.shields.io/badge/GitHub-naimurrashid-181717?style=for-the-badge&logo=github)](https://github.com/naimurhamim)
 
 ---
 
@@ -478,6 +479,6 @@ Always consult a qualified mental-health professional for clinical decisions.
 
 ---
 
-*Built with 🪷 for public-health awareness in Bangladesh.*
+
 
 ⭐ **If JibonRekha helped your project, please give it a star!** ⭐
