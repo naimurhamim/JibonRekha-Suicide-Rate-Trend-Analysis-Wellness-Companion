@@ -1,0 +1,50 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data (large files)
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.h5
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports
+reports/generated/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Guide files (except screenshots)
+guide/instruction.md
+guide/README.md
+guide/screenshot_guide.md
+guide/voiceover_script.md
+
+# Other IDE/Environment files
+.kiro/
+.env

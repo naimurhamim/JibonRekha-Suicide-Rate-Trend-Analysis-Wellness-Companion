@@ -1,0 +1,18 @@
+{
+  "fetched_at": 1780066249.6486661,
+  "source": "World Bank Open Data + WHO Global Health Observatory",
+  "indicators": {
+    "suicide_total": "SH.STA.SUIC.P5",
+    "suicide_male": "SH.STA.SUIC.MA.P5",
+    "suicide_female": "SH.STA.SUIC.FE.P5",
+    "gdp_per_capita": "NY.GDP.PCAP.CD",
+    "unemployment": "SL.UEM.TOTL.ZS",
+    "literacy": "SE.ADT.LITR.ZS",
+    "population": "SP.POP.TOTL"
+  },
+  "year_range": [
+    2000,
+    2026
+  ],
+  "n_rows": 2592
+}
