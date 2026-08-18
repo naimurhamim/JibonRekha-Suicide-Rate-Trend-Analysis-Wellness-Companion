@@ -13,7 +13,7 @@
        ╚══════╝ ╚═════╝ ╚═╝ ╚═════╝╚═╝╚═════╝ ╚══════╝      ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝╚═════╝
 ```
 
-# 🪷 JibonRekha — Suicide Rate Trend Analysis & Wellness Companion
+# JibonRekha — Suicide Rate Trend Analysis & Wellness Companion
 
 ### *Real-Data Analytics + Bilingual Wellness Check-In for Bangladesh — Powered by Prophet, ARIMA, LSTM, K-Means & a 4-Scale Clinical Scoring Engine*
 
@@ -23,6 +23,7 @@
 [![Made by](https://img.shields.io/badge/Made%20by-MD%20Naimur%20Rashid-1F6FA8?style=flat-square)](#-author)
 [![Year](https://img.shields.io/badge/Year-2026-1F6FA8?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](#-license)
+[![Live App](https://img.shields.io/badge/Live%20App-jibonrekha.streamlit.app-F4D03F?style=flat-square&logo=streamlit&logoColor=white)](https://jibonrekha.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)](#)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.36-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](#)
 [![Data](https://img.shields.io/badge/Data-WHO%20%2B%20World%20Bank-2E7D32?style=flat-square)](#-data-source)
