@@ -13,13 +13,13 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Data (large files)
+# Data (large files — regenerated on first run via World Bank API)
 data/raw/*.csv
 data/processed/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
-# Models
+# Models (regenerated automatically on first app launch)
 models/*.pkl
 models/*.joblib
 models/*.h5
@@ -33,8 +33,9 @@ models/*.h5
 .DS_Store
 Thumbs.db
 
-# Reports
+# Reports — keep figures for GitHub (used in project_document.md and README)
 reports/generated/
+# Note: reports/figures/ is intentionally NOT ignored so PNGs are pushed to GitHub
 
 # Streamlit
 .streamlit/secrets.toml

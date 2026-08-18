@@ -15,8 +15,8 @@ prophet==1.1.5
 cmdstanpy==1.2.5  # pinned for prophet 1.1.5 compatibility
 xgboost==2.0.3
 
-# Deep Learning (GPU enabled)
-tensorflow==2.16.1
+# Deep Learning (CPU — for cloud deployment; swap to tensorflow==2.16.1 for GPU locally)
+tensorflow-cpu==2.16.1
 
 # Explainability
 shap==0.45.1

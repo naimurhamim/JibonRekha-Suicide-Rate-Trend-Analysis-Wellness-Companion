@@ -12,10 +12,8 @@ from src import config
 
 
 def get_active_theme() -> str:
-    """Return the active theme name from session state."""
-    if "theme" not in st.session_state:
-        st.session_state.theme = "sky"
-    return st.session_state.theme
+    """Return the active theme name."""
+    return "convertex"
 
 
 def get_theme_colors() -> dict:
@@ -27,7 +25,7 @@ def get_palette() -> list[str]:
 
 
 def toggle_theme() -> None:
-    st.session_state.theme = "aurum" if get_active_theme() == "sky" else "sky"
+    pass # Removed since theme is fixed
 
 
 def inject_css() -> None:
@@ -210,24 +208,25 @@ def inject_css() -> None:
             background: transparent !important;
         }}
 
-        /* ================ Hero banner ================ */
+        /* ================ Top Bar / Header ================ */
         .jr-hero {{
-            background: linear-gradient(135deg, {t['primary']} 0%, {t['accent']} 100%);
-            color: {t['background']};
-            padding: 22px 28px;
-            border-radius: 14px;
-            margin-bottom: 22px;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+            background: {t['background']};
+            color: {t['text']};
+            padding: 10px 20px;
+            border-bottom: 1px solid {t['subtle']};
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }}
         .jr-hero h1 {{
-            color: {t['background']} !important;
+            color: {t['text']} !important;
             margin: 0;
-            font-size: 1.9rem;
+            font-size: 1.8rem;
+            font-weight: 700;
         }}
         .jr-hero p {{
-            color: {t['background']} !important;
-            margin: 6px 0 0 0;
-            opacity: 0.92;
+            display: none; /* Hide subtitle to match clean look */
         }}
 
         /* ================ Risk pill ================ */

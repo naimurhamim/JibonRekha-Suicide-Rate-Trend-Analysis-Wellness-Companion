@@ -26,7 +26,7 @@ def render(df: pd.DataFrame) -> None:
         g = gender_breakdown(f)
         st.plotly_chart(
             line_chart(g, x="year", y="suicide_rate", color="gender",
-                       title="Suicide rate by gender"),
+                       title="Suicide rate by gender", show_events=True),
             use_container_width=True,
         )
 
@@ -34,7 +34,7 @@ def render(df: pd.DataFrame) -> None:
         a = age_breakdown(f)
         st.plotly_chart(
             line_chart(a, x="year", y="suicide_rate", color="age_group",
-                       title="Suicide rate by age group"),
+                       title="Suicide rate by age group", show_events=True),
             use_container_width=True,
         )
         st.plotly_chart(
@@ -47,7 +47,7 @@ def render(df: pd.DataFrame) -> None:
         d = division_breakdown(f)
         st.plotly_chart(
             line_chart(d, x="year", y="suicide_rate", color="division",
-                       title="Suicide rate by division"),
+                       title="Suicide rate by division", show_events=True),
             use_container_width=True,
         )
         latest = d[d["year"] == d["year"].max()].sort_values("suicide_rate", ascending=False)

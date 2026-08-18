@@ -57,32 +57,21 @@ RISK_LABELS = {0: "Low", 1: "Medium", 2: "High"}
 # Theme
 # ---------------------------------------------------------------------------
 THEMES = {
-    "sky": {
-        "name": "Sky (Light)",
-        "primary": "#3FA7E1",        # light blue
-        "background": "#FFFFFF",     # white
-        "secondary_bg": "#EAF4FB",   # very light blue tint
-        "text": "#0D0D0D",           # near black
-        "accent": "#1F6FA8",         # deeper blue
-        "muted": "#5C7E96",          # readable mid-tone
-        "subtle": "#D1E2EE",         # subtle borders / dividers
-    },
-    "aurum": {
-        "name": "Aurum (Dark)",
-        "primary": "#D4AF37",        # gold
-        "background": "#121212",     # dark charcoal
-        "secondary_bg": "#1E1E1E",   # slightly lighter dark
-        "text": "#E8E8E8",           # light silver — primary body text
-        "accent": "#F5D67A",         # bright gold accent
-        "muted": "#9A9A9A",          # muted/caption — readable on dark
-        "subtle": "#2A2A2A",         # subtle borders / dividers
-    },
+    "convertex": {
+        "name": "Convertex (Light)",
+        "primary": "#F7DB6A",        # Convertex Yellow/Gold
+        "background": "#FFFFFF",     # Pure White
+        "secondary_bg": "#FAFAFA",   # Very Light Gray (sidebar/cards)
+        "text": "#2D3748",           # Dark text
+        "accent": "#00BFFF",         # Bright Cyan/Blue for charts
+        "muted": "#A0AEC0",          # Light grayish text
+        "subtle": "#EDF2F7",         # Subtle borders
+    }
 }
 
 # Plotly color sequence per theme
 PLOTLY_PALETTE = {
-    "sky": ["#3FA7E1", "#1F6FA8", "#8FB8D6", "#0D0D0D", "#5BAEE0", "#A0D2EE"],
-    "aurum": ["#D4AF37", "#F5D67A", "#C0C0C0", "#8B6F1A", "#E8C46B", "#A8A8A8"],
+    "convertex": ["#00BFFF", "#F7DB6A", "#2ECC71", "#9B59B6", "#E74C3C", "#34495E"],
 }
 
 

@@ -135,7 +135,10 @@ def _render_question(question: Question, total: int) -> None:
     head_l, head_r = st.columns([3, 1])
     with head_l:
         st.caption(t("quiz.progress", current=current_index + 1, total=total))
-        st.progress((current_index + 1) / total)
+        # Visual progress bar with hearts
+        filled_hearts = "💚" * (current_index + 1)
+        empty_hearts = "🤍" * (total - current_index - 1)
+        st.markdown(f"<div style='letter-spacing: 2px; font-size: 1.1rem;'>{filled_hearts}{empty_hearts}</div>", unsafe_allow_html=True)
     with head_r:
         new_loc = st.radio(
             t("quiz.lang_for_this"),
@@ -181,6 +184,16 @@ def _render_question(question: Question, total: int) -> None:
     else:
         default_idx = None  # nothing selected yet
 
+    def _on_radio_change():
+        idx = st.session_state[f"q_radio_{qid}_{q_locale}"]
+        if idx is not None:
+            chosen_val = option_values[idx]
+            answers[qid] = None if chosen_val == SKIP_VALUE else int(chosen_val)
+            st.session_state[SS_ANSWERS] = answers
+            # Auto-advance
+            if current_index < total - 1:
+                st.session_state[SS_QINDEX] = current_index + 1
+
     selected_idx = st.radio(
         label=t("quiz.choose_option"),
         options=range(len(option_labels)),
@@ -188,13 +201,8 @@ def _render_question(question: Question, total: int) -> None:
         index=default_idx,
         key=f"q_radio_{qid}_{q_locale}",
         label_visibility="collapsed",
+        on_change=_on_radio_change
     )
-
-    # Persist selection immediately so it survives reruns from language toggle
-    if selected_idx is not None:
-        chosen_value = option_values[selected_idx]
-        answers[qid] = None if chosen_value == SKIP_VALUE else int(chosen_value)
-        st.session_state[SS_ANSWERS] = answers
 
 
 # ---------------------------------------------------------------------------
@@ -366,6 +374,18 @@ def _render_results() -> None:
         st.markdown(f"#### {t('results.insights_title')}")
         st.write(insight)
 
+        # Personalized Action Plan
+        st.markdown(f"#### 🎯 Your Action Plan")
+        st.info("Based on your score, we suggest:")
+        if prediction.state == "Needs Support":
+            st.markdown("- **Reach out immediately:** Talk to a trusted friend or family member right now.\n- **Call a helpline:** Kaan Pete Roi (+880 1779554391) is available to listen.\n- **Seek professional help:** A therapist or doctor can help you navigate this difficult time.")
+        elif prediction.state == "Feeling the Strain":
+            st.markdown("- **Take a step back:** Identify what's causing the most stress and see if you can reduce it.\n- **Self-care:** Make sure you are sleeping enough and eating well.\n- **Talk it out:** Sharing your feelings with someone you trust can lighten the load.")
+        elif prediction.state == "Coping Well":
+            st.markdown("- **Maintain balance:** Keep doing the healthy activities that are working for you.\n- **Stay connected:** Regular social interaction helps maintain good mental health.\n- **Monitor stress:** Be aware of your limits and don't take on too much.")
+        else:
+            st.markdown("- **Keep thriving:** Your mental health is currently a strong point.\n- **Build resilience:** Use this time to build good habits (exercise, meditation).\n- **Support others:** You might have the capacity to be a listening ear for someone else.")
+
     st.markdown("---")
 
     # Radar + probability bar
@@ -510,7 +530,7 @@ def render(_df=None) -> None:
     """
     _init_state()
 
-    st.markdown(f"### 🪷 {t('landing.title')}")
+    st.markdown(f"### {t('landing.title')}")
 
     stage = st.session_state[SS_STAGE]
     if stage == "landing":

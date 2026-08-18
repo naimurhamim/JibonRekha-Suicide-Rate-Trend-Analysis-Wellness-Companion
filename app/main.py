@@ -29,13 +29,12 @@ from src.wellness.i18n import get_locale, set_locale, t
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="JibonRekha — Suicide Trend Analysis",
-    page_icon="🪷",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 
-@st.cache_data(show_spinner="Loading dataset...")
+@st.cache_data(show_spinner="Fetching JibonRekha Health Data...")
 def _load_data():
     return load_processed_data()
 
@@ -45,10 +44,10 @@ def main() -> None:
 
     # ---- Sidebar ----
     with st.sidebar:
-        st.markdown("### 🪷 JibonRekha")
+        st.markdown("### JibonRekha")
         st.caption("জীবনরেখা — Lifeline")
 
-        # Language toggle (applies app-wide via shared session state)
+        # Language toggle
         current_locale = get_locale()
         new_locale = st.radio(
             t("sidebar.language"),
@@ -62,33 +61,54 @@ def main() -> None:
             set_locale(new_locale)  # type: ignore[arg-type]
             st.rerun()
 
-        active = get_active_theme()
-        theme_label = "🌙 Switch to Aurum (Dark)" if active == "sky" else "☀️ Switch to Sky (Light)"
-        if st.button(theme_label, use_container_width=True):
-            toggle_theme()
-            st.rerun()
-
         st.divider()
 
-        # Locale-aware navigation labels
+        # Navigation using streamlit_option_menu
+        from streamlit_option_menu import option_menu
+        
         nav_options = [
-            ("overview", t("nav.overview")),
-            ("trends", t("nav.trends")),
-            ("forecast", t("nav.forecast")),
-            ("clustering", t("nav.clustering")),
-            ("classifier", t("nav.classifier")),
-            ("wellness", t("nav.wellness")),
+            ("overview", t("nav.overview"), "house"),
+            ("trends", t("nav.trends"), "graph-up"),
+            ("forecast", t("nav.forecast"), "clock-history"),
+            ("clustering", t("nav.clustering"), "diagram-3"),
+            ("classifier", t("nav.classifier"), "shield-check"),
+            ("wellness", t("nav.wellness"), "heart-pulse"),
         ]
-        nav_keys = [k for k, _ in nav_options]
-        nav_labels = [lab for _, lab in nav_options]
-        choice_label = st.radio(
-            "Navigate",
+        
+        nav_keys = [opt[0] for opt in nav_options]
+        nav_labels = [opt[1] for opt in nav_options]
+        nav_icons = [opt[2] for opt in nav_options]
+
+        # Use option_menu for highlighted selection
+        choice_label = option_menu(
+            menu_title=None,
             options=nav_labels,
-            label_visibility="collapsed",
+            icons=nav_icons,
+            menu_icon="cast",
+            default_index=0,
+            styles={
+                "container": {"padding": "0!important", "background-color": "transparent"},
+                "icon": {"color": "#A0AEC0", "font-size": "16px"}, 
+                "nav-link": {"font-size": "14px", "text-align": "left", "margin":"0px", "color": "#718096", "--hover-color": "#EDF2F7", "border-radius": "8px"},
+                "nav-link-selected": {"background-color": "#FEF9E7", "color": "#B7791F", "font-weight": "bold", "border-left": "4px solid #F4D03F", "border-radius": "0 8px 8px 0"},
+            }
         )
         page = nav_keys[nav_labels.index(choice_label)]
 
         st.divider()
+        
+        # Load data early to show Quick Stats in sidebar
+        df = _load_data()
+        
+        # Quick Stats Widget
+        st.markdown(f"**Quick Stats ({df['year'].max()})**")
+        latest_year = df["year"].max()
+        latest_data = df[df["year"] == latest_year]
+        total_suicides = latest_data["suicide_count"].sum()
+        total_pop = latest_data["population"].sum()
+        national_rate = (total_suicides / total_pop) * 100_000
+        
+        st.info(f"**National Rate:** {national_rate:.2f} per 100k")
 
         st.caption(
             "**Disclaimer:** Educational/research project. "
@@ -109,7 +129,7 @@ def main() -> None:
     # ---- Hero ----
     render_hero(
         title="JibonRekha",
-        subtitle="AI-driven suicide rate trend analysis for Bangladesh",
+        subtitle="AI-driven suicide rate trend analysis and wellness companion for Bangladesh",
     )
 
     # ---- Data ----

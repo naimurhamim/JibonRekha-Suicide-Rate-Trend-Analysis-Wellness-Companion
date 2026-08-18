@@ -1,16 +1,7 @@
-# Streamlit base config — JibonRekha applies its own theme dynamically,
-# but this base ensures the initial paint matches Sky (Light) theme.
 [theme]
 base = "light"
 primaryColor = "#3FA7E1"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#EAF4FB"
-textColor = "#0D0D0D"
+secondaryBackgroundColor = "#F0F2F6"
+textColor = "#222222"
 font = "sans serif"
-
-[server]
-runOnSave = true
-headless = false
-
-[browser]
-gatherUsageStats = false

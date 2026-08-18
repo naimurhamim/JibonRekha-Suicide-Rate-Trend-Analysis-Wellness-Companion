@@ -27,6 +27,9 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.36-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](#)
 [![Data](https://img.shields.io/badge/Data-WHO%20%2B%20World%20Bank-2E7D32?style=flat-square)](#-data-source)
 [![Wellness%20Classifier](https://img.shields.io/badge/Wellness%20Classifier-99%25%20Synth%20Acc-success?style=flat-square)](#)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://jibonrekha.streamlit.app)
+
+> 🌐 **Live App:** [https://jibonrekha.streamlit.app](https://jibonrekha.streamlit.app) *(update this URL after deploying to Streamlit Cloud)*
 
 ---
 
